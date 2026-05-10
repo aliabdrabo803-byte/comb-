@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض أعمالي | Ali Weza</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --accent: #a855f7;
+            --bg-dark: #0a0a0c;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        
+        body { 
+            background-color: var(--bg-dark); 
+            color: white; 
+            overflow-x: hidden; 
+        }
+
+        /* --- الناف بار المطور (مطابق للرئيسية) --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%; height: 80px;
+            background: rgba(10, 10, 12, 0.85);
+            backdrop-filter: blur(20px);
+            display: flex; align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-container {
+            width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center; padding: 0 20px;
+        }
+
+        .logo { font-size: 24px; font-weight: 900; text-decoration: none; color: #fff; }
+        .logo span { color: var(--primary); }
+
+        .nav-socials { display: flex; align-items: center; gap: 10px; }
+
+        .nav-icon {
+            width: 40px; height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; text-decoration: none; font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .home-btn { color: var(--primary); background: rgba(99, 102, 241, 0.1); border-color: rgba(99, 102, 241, 0.2); }
+        .home-btn:hover { background: var(--primary); color: white; transform: scale(1.1); }
+
+        .nav-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.1); margin: 0 5px; }
+
+        .nav-icon:hover { transform: translateY(-3px); color: white; border-color: transparent; }
+        .fb:hover { background: #1877F2; }
+        .wa:hover { background: #25D366; }
+        .ig:hover { background: linear-gradient(45deg, #f09433, #dc2743, #cc2366, #bc1888); }
+        .tk:hover { background: #000; box-shadow: 1px 1px #ff0050, -1px -1px #00f2ea; }
+        .be:hover { background: #0057ff; }
+
+        /* --- شلال الصور الخلفي --- */
+        #falling-area {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; pointer-events: none; overflow: hidden; opacity: 0.3;
+        }
+
+        .falling-photo {
+            position: absolute; width: 180px; aspect-ratio: 1;
+            background: #1e1e26; border-radius: 15px;
+            animation: fallAnimation linear infinite;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            object-fit: cover;
+        }
+
+        @keyframes fallAnimation {
+            0% { top: -250px; opacity: 0; transform: translateY(0) rotate(0deg); }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 110vh; opacity: 0; transform: translateY(0) rotate(20deg); }
+        }
+
+        /* --- معرض الأعمال --- */
+        .portfolio-section {
+            position: relative; z-index: 10;
+            padding: 140px 20px 80px; max-width: 1200px; margin: 0 auto;
+        }
+
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h1 { font-size: 3rem; font-weight: 900; margin-bottom: 15px; }
+        .section-title h1 span { color: var(--primary); }
+        .section-title p { color: #888; font-size: 1.1rem; letter-spacing: 1px; }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .work-item {
+            position: relative; aspect-ratio: 1; border-radius: 24px;
+            overflow: hidden; cursor: pointer; transition: 0.5s;
+            border: 1px solid var(--glass-border);
+            background: #16161a;
+        }
+
+        .work-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        
+        .work-item::after {
+            content: '\f00e'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+            position: absolute; inset: 0; background: rgba(99, 102, 241, 0.4);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; opacity: 0; transition: 0.4s;
+        }
+
+        .work-item:hover { transform: translateY(-12px); box-shadow: 0 25px 50px rgba(0,0,0,0.6); border-color: var(--primary); }
+        .work-item:hover img { transform: scale(1.15) rotate(2deg); filter: blur(2px); }
+        .work-item:hover::after { opacity: 1; }
+
+        /* --- Lightbox --- */
+        .lightbox {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+            display: none; align-items: center; justify-content: center;
+            z-index: 2000; backdrop-filter: blur(10px);
+        }
+        .lightbox.active { display: flex; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .lightbox img { max-width: 90%; max-height: 85vh; border-radius: 15px; border: 2px solid var(--glass-border); }
+        .close-btn { position: absolute; top: 40px; right: 40px; font-size: 45px; color: #fff; cursor: pointer; transition: 0.3s; }
+        .close-btn:hover { color: var(--primary); transform: rotate(90deg); }
+
+        /* التجاوب */
+        @media (max-width: 992px) { .portfolio-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+        @media (max-width: 600px) { 
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .section-title h1 { font-size: 2.2rem; }
+            .nav-socials { gap: 6px; }
+            .nav-icon { width: 32px; height: 32px; font-size: 13px; }
+            .nav-divider { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Ali<span>Weza</span></a>
+            
+            <div class="nav-socials">
+                <a href="index.html" class="nav-icon home-btn" title="الرئيسية">
+                    <i class="fas fa-home"></i>
+                </a>
+                <span class="nav-divider"></span>
+                <a href="#" class="nav-icon fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="nav-icon wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="nav-icon ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="nav-icon tk" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="nav-icon be" title="Behance"><i class="fab fa-behance"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="falling-area"></div>
+
+    <section class="portfolio-section">
+        <div class="section-title">
+            <h1>معرض <span>الأعمال</span></h1>
+            <p>مجموعة من التصاميم والمشاريع الإبداعية</p>
+        </div>
+
+        <div class="portfolio-grid">
+            <div class="work-item" onclick="openLightbox(this)">
+                <img src="WhatsApp Image 2026-05-11 at 12.00.35 AM (3).jpeg" alt="Work 1">
+            </div>
+            <div class="work-item" onclick="openLightbox(this)">
+                <img src="WhatsApp Image 2026-05-11 at 12.00.35 AM.jpeg" alt="Work 2">
+            </div>
+            <div class="work-item" onclick="openLightbox(this)">
+                <img src="WhatsApp Image 2026-05-11 at 12.00.36 AM (1).jpeg" alt="Work 3">
+            </div>
+            <div class="work-item" onclick="openLightbox(this)">
+                <img src="WhatsApp Image 2026-05-11 at 12.00.36 AM (2).jpeg" alt="Work 4">
+            </div>
+            <div class="work-item" onclick="openLightbox(this)">
+                <img src="WhatsApp Image 2026-05-11 at 12.00.36 AM (3).jpeg" alt="Work 5">
+            </div>
+            <div class="work-item" onclick="openLightbox(this)">
+                <img src="WhatsApp Image 2026-05-11 at 12.00.34 AM.jpeg" alt="Work 6">
+            </div>
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" onclick="this.classList.remove('active')">
+        <span class="close-btn">&times;</span>
+        <img src="" id="lightbox-img">
+    </div>
+
+    <script>
+        const fallingArea = document.getElementById('falling-area');
+        
+        // مصفوفة صورك الخاصة التي تظهر في الخلفية
+        const myImages = [
+            'WhatsApp Image 2026-05-11 at 12.00.35 AM (3).jpeg',
+            'WhatsApp Image 2026-05-11 at 12.00.35 AM.jpeg',
+            'WhatsApp Image 2026-05-11 at 12.00.36 AM (1).jpeg',
+            'WhatsApp Image 2026-05-11 at 12.00.36 AM (2).jpeg',
+            'WhatsApp Image 2026-05-11 at 12.00.36 AM (3).jpeg',
+            'WhatsApp Image 2026-05-11 at 12.00.34 AM.jpeg'
+        ];
+
+        function createFallingPhoto() {
+            const img = document.createElement('img');
+            img.className = 'falling-photo';
+            img.src = myImages[Math.floor(Math.random() * myImages.length)];
+            img.style.left = Math.random() * 90 + 'vw';
+            const rotation = (Math.random() * 60) - 30;
+            img.style.transform = `rotate(${rotation}deg)`;
+            const duration = Math.random() * 5 + 7;
+            img.style.animationDuration = duration + 's';
+
+            fallingArea.appendChild(img);
+            setTimeout(() => { img.remove(); }, duration * 1000);
+        }
+
+        setInterval(createFallingPhoto, 1200);
+        for(let i=0; i<3; i++) createFallingPhoto();
+
+        // وظيفة الزوم (Lightbox)
+        function openLightbox(element) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = element.querySelector('img').src;
+            lightbox.classList.add('active');
+        }
+    </script>
+</body>
+</html>
